@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Thanh toán - BigStore666</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="page.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+</head>
+<body>
+<div class="topbar"><div class="container topbar-inner">
+  <span><i class="fa fa-phone"></i> Hotline: <strong>1800 6789</strong></span>
+</div></div>
+<header class="header"><div class="container header-inner">
+  <a href="index.html" class="logo"><span class="logo-big">BIG</span><span class="logo-store">STORE</span><span class="logo-num">666</span></a>
+  <div style="color:#fff;font-size:14px;margin-left:auto"><i class="fa fa-lock"></i> Thanh toán bảo mật SSL</div>
+</div></header>
+
+<div class="page-content">
+  <div class="container">
+    <div class="breadcrumb"><a href="index.html">Trang chủ</a> / <a href="cart.html">Giỏ hàng</a> / <span>Thanh toán</span></div>
+    <h1 class="page-title"><i class="fa fa-credit-card"></i> Thanh toán</h1>
+
+    <div class="checkout-layout">
+      <form class="checkout-form" onsubmit="placeOrder(event)">
+        <div class="form-section">
+          <h3>Thông tin giao hàng</h3>
+          <div class="form-row">
+            <div class="form-group"><label>Họ và tên *</label><input type="text" placeholder="Nguyễn Văn A" required /></div>
+            <div class="form-group"><label>Số điện thoại *</label><input type="tel" placeholder="0912 345 678" required /></div>
+          </div>
+          <div class="form-group"><label>Email *</label><input type="email" placeholder="email@example.com" required /></div>
+          <div class="form-row">
+            <div class="form-group"><label>Tỉnh / Thành phố *</label>
+              <select required><option value="">Chọn tỉnh/thành</option><option>TP. Hồ Chí Minh</option><option>Hà Nội</option><option>Đà Nẵng</option><option>Cần Thơ</option><option>Bình Dương</option></select>
+            </div>
+            <div class="form-group"><label>Quận / Huyện *</label><input type="text" placeholder="Quận 7" required /></div>
+          </div>
+          <div class="form-group"><label>Địa chỉ cụ thể *</label><input type="text" placeholder="123 Nguyễn Văn Linh" required /></div>
+          <div class="form-group"><label>Ghi chú</label><textarea rows="3" placeholder="Ghi chú thêm cho đơn hàng..."></textarea></div>
+        </div>
+
+        <div class="form-section">
+          <h3>Phương thức vận chuyển</h3>
+          <label class="radio-option"><input type="radio" name="shipping" value="standard" checked /><div><strong>Giao hàng tiêu chuẩn</strong><span>1-3 ngày — Miễn phí</span></div></label>
+          <label class="radio-option"><input type="radio" name="shipping" value="express" /><div><strong>Giao hàng nhanh</strong><span>2 giờ (HCM, HN) — 30,000đ</span></div></label>
+        </div>
+
+        <div class="form-section">
+          <h3>Phương thức thanh toán</h3>
+          <label class="radio-option"><input type="radio" name="payment" value="cod" checked /><div><strong>Thanh toán khi nhận hàng (COD)</strong><span>Trả tiền mặt khi nhận hàng</span></div></label>
+          <label class="radio-option"><input type="radio" name="payment" value="bank" /><div><strong>Chuyển khoản ngân hàng</strong><span>MB Bank, Vietcombank, Techcombank...</span></div></label>
+          <label class="radio-option"><input type="radio" name="payment" value="momo" /><div><strong>Ví MoMo</strong><span>Giảm thêm 50,000đ khi thanh toán MoMo</span></div></label>
+          <label class="radio-option"><input type="radio" name="payment" value="zalopay" /><div><strong>ZaloPay</strong><span>Thanh toán nhanh chóng, bảo mật</span></div></label>
+          <label class="radio-option"><input type="radio" name="payment" value="installment" /><div><strong>Trả góp 0% qua thẻ</strong><span>VISA, MasterCard — 6, 12, 24 tháng</span></div></label>
+        </div>
+
+        <button type="submit" class="btn-place-order"><i class="fa fa-check-circle"></i> Đặt hàng ngay</button>
+      </form>
+
+      <div class="order-summary">
+        <h3>Đơn hàng của bạn</h3>
+        <div id="checkoutItems"></div>
+        <hr style="margin:16px 0"/>
+        <div class="summary-row"><span>Tạm tính:</span><strong id="coSubtotal">0đ</strong></div>
+        <div class="summary-row"><span>Vận chuyển:</span><strong style="color:#27ae60">Miễn phí</strong></div>
+        <hr style="margin:12px 0"/>
+        <div class="summary-row total"><span>Tổng cộng:</span><strong id="coTotal" style="color:#e74c3c;font-size:20px">0đ</strong></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer class="footer"><div class="footer-bottom"><p>&copy; 2026 BigStore666. Thanh toán bảo mật 100%.</p></div></footer>
+<div class="toast" id="toast"></div>
+<script src="app.js"></script>
+<script>
+function renderCheckoutItems() {
+  const el = document.getElementById('checkoutItems');
+  if (!el) return;
+  el.innerHTML = cart.map(i => `
+    <div style="display:flex;gap:10px;margin-bottom:12px;align-items:center">
+      <img src="${i.img}" alt="${i.name}" style="width:60px;height:60px;object-fit:cover;border-radius:8px"/>
+      <div style="flex:1"><div style="font-size:13px;font-weight:600">${i.name.substring(0,35)}...</div><div style="font-size:13px;color:#666">x${i.qty}</div></div>
+      <strong style="color:#e74c3c">${formatPrice(i.price * i.qty)}</strong>
+    </div>`).join('');
+  const sub = cart.reduce((s,i) => s + i.price * i.qty, 0);
+  document.getElementById('coSubtotal').textContent = formatPrice(sub);
+  document.getElementById('coTotal').textContent = formatPrice(sub);
+}
+function placeOrder(e) {
+  e.preventDefault();
+  if (cart.length === 0) { showToast('Giỏ hàng trống!'); return; }
+  cart = []; saveCart(); updateCartUI();
+  document.querySelector('.checkout-layout').innerHTML = `
+    <div class="order-success">
+      <i class="fa fa-check-circle" style="font-size:64px;color:#27ae60;margin-bottom:16px"></i>
+      <h2>Đặt hàng thành công!</h2>
+      <p>Cảm ơn bạn đã mua hàng tại BigStore666.<br/>Chúng tôi sẽ liên hệ xác nhận đơn hàng trong vòng 30 phút.</p>
+      <p style="margin-top:12px">Mã đơn hàng: <strong style="color:#0056b3">#BS${Math.floor(Math.random()*900000+100000)}</strong></p>
+      <a href="index.html" class="btn-primary" style="display:inline-block;padding:12px 32px;margin-top:24px">Tiếp tục mua sắm</a>
+    </div>`;
+}
+document.addEventListener('DOMContentLoaded', () => { updateCartUI(); renderCheckoutItems(); });
+</script>
+</body>
+</html>

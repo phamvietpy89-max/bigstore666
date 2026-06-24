@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tìm kiếm - BigStore666</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="page.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+</head>
+<body>
+<div class="topbar"><div class="container topbar-inner">
+  <span><i class="fa fa-phone"></i> Hotline: <strong>1800 6789</strong></span>
+  <div class="topbar-right"><a href="login.html"><i class="fa fa-user"></i> Đăng nhập</a></div>
+</div></div>
+<header class="header"><div class="container header-inner">
+  <a href="index.html" class="logo"><span class="logo-big">BIG</span><span class="logo-store">STORE</span><span class="logo-num">666</span></a>
+  <div class="search-bar"><input type="text" id="searchInput" placeholder="Tìm kiếm..." /><button onclick="searchProducts()"><i class="fa fa-search"></i></button></div>
+  <div class="header-actions">
+    <a href="cart.html" class="action-btn"><i class="fa fa-shopping-cart"></i><span class="badge" id="cartCount">0</span><small>Giỏ hàng</small></a>
+  </div>
+</div></header>
+
+<div class="page-content">
+  <div class="container">
+    <div class="breadcrumb"><a href="index.html">Trang chủ</a> / <span>Kết quả tìm kiếm</span></div>
+    <h1 class="page-title" id="searchTitle"><i class="fa fa-search"></i> Kết quả tìm kiếm</h1>
+    <div class="product-grid" id="searchResults"></div>
+  </div>
+</div>
+
+<div class="cart-overlay" id="cartOverlay" onclick="closeCart()"></div>
+<div class="cart-sidebar" id="cartSidebar">
+  <div class="cart-header"><h3><i class="fa fa-shopping-cart"></i> Giỏ hàng</h3><button onclick="closeCart()"><i class="fa fa-times"></i></button></div>
+  <div class="cart-items" id="cartItems"></div>
+  <div class="cart-footer">
+    <div class="cart-total">Tổng tiền: <strong id="cartTotal">0đ</strong></div>
+    <a href="checkout.html" class="btn-checkout" style="display:block;text-align:center;padding:12px">Thanh toán ngay</a>
+  </div>
+</div>
+<footer class="footer"><div class="footer-bottom"><p>&copy; 2026 BigStore666.</p></div></footer>
+<div class="toast" id="toast"></div>
+<script src="app.js"></script>
+<script>
+function doSearch() {
+  const q = new URLSearchParams(window.location.search).get('q') || '';
+  document.getElementById('searchInput').value = q;
+  document.getElementById('searchTitle').innerHTML = `<i class="fa fa-search"></i> Kết quả cho "<em>${q}</em>"`;
+  const results = q ? products.filter(p => p.name.toLowerCase().includes(q.toLowerCase())) : [];
+  const el = document.getElementById('searchResults');
+  if (results.length) {
+    el.innerHTML = results.map(renderCard).join('');
+  } else {
+    el.innerHTML = `<div class="empty-page" style="grid-column:1/-1"><i class="fa fa-search fa-3x"></i><h3>Không tìm thấy sản phẩm</h3><p>Thử tìm kiếm với từ khóa khác</p><a href="index.html" class="btn-primary" style="display:inline-block;padding:12px 28px;margin-top:16px">Về trang chủ</a></div>`;
+  }
+}
+document.addEventListener('DOMContentLoaded', () => { updateCartUI(); doSearch(); });
+</script>
+</body>
+</html>

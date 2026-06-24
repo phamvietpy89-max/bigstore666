@@ -1,0 +1,775 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>[BẢO HÀNH 1 ĐỔI 1] Máy Bắt Muỗi Đèn UV - An Toàn Hiệu Quả</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Segoe UI', Arial, sans-serif; background: #f5f5f5; color: #222; font-size: 14px; }
+    a { text-decoration: none; color: inherit; }
+    img { max-width: 100%; display: block; }
+
+    /* ===== HEADER ===== */
+    .header { background: #fff; border-bottom: 1px solid #e8e8e8; position: sticky; top: 0; z-index: 100; padding: 0 12px; }
+    .header-inner { max-width: 780px; margin: 0 auto; display: flex; align-items: center; gap: 10px; height: 50px; }
+    .search-wrap { flex: 1; display: flex; align-items: center; background: #f5f5f5; border-radius: 20px; padding: 7px 14px; gap: 8px; border: 1px solid #e0e0e0; }
+    .search-wrap input { border: none; background: none; outline: none; flex: 1; font-size: 13px; }
+    .search-wrap i { color: #888; font-size: 14px; }
+    .header-icons { display: flex; align-items: center; gap: 16px; }
+    .header-icons a { position: relative; color: #555; font-size: 18px; }
+    .hbadge { position: absolute; top: -7px; right: -8px; background: #ee4d2d; color: #fff; font-size: 10px; width: 16px; height: 16px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 700; }
+    .header-links { display: flex; gap: 12px; font-size: 12px; color: #555; }
+    .header-links a:hover { color: #ee4d2d; }
+
+    /* ===== CONTAINER ===== */
+    .wrap { max-width: 780px; margin: 0 auto; }
+
+    /* ===== HERO BANNER ===== */
+    .hero-banner { background: linear-gradient(135deg, #9b1fa5 0%, #c93fd0 40%, #e472ea 70%, #f0a0f5 100%); padding: 20px 16px 0; position: relative; overflow: hidden; }
+    .hero-banner::before { content: ''; position: absolute; top: -30px; right: -30px; width: 200px; height: 200px; background: rgba(255,255,255,0.08); border-radius: 50%; }
+    .hero-top { display: flex; align-items: flex-end; justify-content: space-between; gap: 10px; }
+    .hero-left { flex: 1; padding-bottom: 12px; }
+    .badge-warranty { background: #fff; color: #c93fd0; font-size: 13px; font-weight: 800; padding: 5px 14px; border-radius: 20px; display: inline-block; margin-bottom: 14px; box-shadow: 0 2px 8px rgba(0,0,0,0.12); }
+    .hero-features { display: flex; flex-direction: column; gap: 4px; }
+    .hero-feature { color: #fff; font-size: 20px; font-weight: 900; text-shadow: 0 1px 4px rgba(0,0,0,0.2); line-height: 1.2; letter-spacing: 0.5px; }
+    .hero-feature.small { font-size: 13px; font-weight: 600; opacity: 0.9; letter-spacing: 0; }
+    .hero-feature .usb-badge { background: #ffd700; color: #333; font-size: 11px; font-weight: 800; padding: 2px 8px; border-radius: 4px; display: inline-block; margin-right: 4px; }
+    .hero-right { width: 160px; flex-shrink: 0; }
+    .hero-right img { width: 160px; height: 190px; object-fit: contain; filter: drop-shadow(0 8px 20px rgba(0,0,0,0.25)); }
+    .hero-price-bar { background: rgba(0,0,0,0.18); backdrop-filter: blur(4px); padding: 8px 16px; display: flex; align-items: center; gap: 12px; margin-top: 0; }
+    .price-main { font-size: 22px; font-weight: 900; color: #ffd700; }
+    .price-old { font-size: 13px; color: rgba(255,255,255,0.7); text-decoration: line-through; }
+    .price-save { background: #ff4757; color: #fff; font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 10px; }
+    .best-price-tag { background: linear-gradient(90deg, #ff4757, #ff6b81); color: #fff; text-align: center; font-size: 11px; font-weight: 700; padding: 5px 16px; }
+
+    /* ===== PRODUCT SECTION ===== */
+    .product-section { background: #fff; margin-top: 8px; padding: 14px 14px 0; }
+    .product-title { font-size: 15px; font-weight: 700; line-height: 1.5; color: #212121; margin-bottom: 10px; }
+    .title-badges { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 6px; }
+    .tbadge { font-size: 10px; font-weight: 700; padding: 2px 7px; border-radius: 3px; }
+    .tbadge-guarantee { background: #fff0f0; color: #ee4d2d; border: 1px solid #ee4d2d; }
+    .tbadge-authentic { background: #fff7e6; color: #f57c00; border: 1px solid #f57c00; }
+
+    /* ===== RATING BAR ===== */
+    .rating-bar { display: flex; align-items: center; gap: 16px; padding: 8px 0; border-bottom: 1px solid #f0f0f0; flex-wrap: wrap; }
+    .rating-score { font-size: 15px; font-weight: 700; color: #ee4d2d; border-bottom: 1.5px solid #ee4d2d; padding-bottom: 1px; }
+    .stars { color: #f59e0b; font-size: 13px; }
+    .rating-count { font-size: 13px; color: #555; border-left: 1px solid #ddd; padding-left: 12px; }
+    .sold-count { font-size: 13px; color: #555; border-left: 1px solid #ddd; padding-left: 12px; }
+
+    /* ===== SHIPPING ===== */
+    .shipping-box { padding: 12px 0; border-bottom: 1px solid #f0f0f0; }
+    .shipping-row { display: flex; align-items: flex-start; gap: 10px; margin-bottom: 8px; }
+    .shipping-label { color: #888; font-size: 13px; min-width: 80px; }
+    .shipping-val { font-size: 13px; color: #222; flex: 1; }
+    .free-ship { color: #27ae60; font-weight: 700; font-size: 12px; background: #eafaf1; padding: 2px 7px; border-radius: 3px; }
+    .ship-from { font-size: 12px; color: #888; }
+
+    /* ===== POLICY TAGS ===== */
+    .policy-tags { display: flex; gap: 6px; flex-wrap: wrap; padding: 10px 0; border-bottom: 1px solid #f0f0f0; }
+    .ptag { display: flex; align-items: center; gap: 5px; font-size: 11px; color: #555; background: #f5f5f5; padding: 4px 9px; border-radius: 12px; }
+    .ptag i { color: #ee4d2d; font-size: 11px; }
+
+    /* ===== VARIANT ===== */
+    .variant-box { padding: 12px 0; border-bottom: 1px solid #f0f0f0; }
+    .variant-label { font-size: 13px; color: #888; margin-bottom: 8px; }
+    .variant-label span { color: #222; font-weight: 600; }
+    .variant-options { display: flex; gap: 8px; flex-wrap: wrap; }
+    .vopt { border: 1.5px solid #ddd; border-radius: 4px; padding: 6px 14px; font-size: 13px; cursor: pointer; transition: all 0.15s; position: relative; }
+    .vopt.active { border-color: #ee4d2d; color: #ee4d2d; background: #fff5f5; }
+    .vopt.active::after { content: '✓'; position: absolute; bottom: -1px; right: -1px; width: 14px; height: 14px; background: #ee4d2d; color: #fff; font-size: 8px; display: flex; align-items: center; justify-content: center; border-top-left-radius: 4px; }
+    .qty-row { display: flex; align-items: center; gap: 14px; padding: 12px 0; }
+    .qty-label { font-size: 13px; color: #888; }
+    .qty-ctrl { display: flex; align-items: center; border: 1px solid #ddd; border-radius: 4px; overflow: hidden; }
+    .qty-ctrl button { width: 32px; height: 32px; border: none; background: #f5f5f5; font-size: 18px; cursor: pointer; color: #555; transition: background 0.15s; display: flex; align-items: center; justify-content: center; }
+    .qty-ctrl button:hover { background: #e8e8e8; }
+    .qty-ctrl input { width: 40px; text-align: center; border: none; border-left: 1px solid #ddd; border-right: 1px solid #ddd; height: 32px; font-size: 14px; outline: none; }
+    .qty-stock { font-size: 12px; color: #888; }
+
+    /* ===== ACTION BUTTONS ===== */
+    .action-btns { display: flex; gap: 10px; padding: 14px 0 16px; }
+    .btn-addcart { flex: 1; background: #fff5f5; border: 1.5px solid #ee4d2d; color: #ee4d2d; padding: 13px; border-radius: 6px; font-size: 14px; font-weight: 700; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px; transition: background 0.2s; }
+    .btn-addcart:hover { background: #ffeaea; }
+    .btn-buynow { flex: 1; background: linear-gradient(135deg, #ee4d2d, #ff7043); color: #fff; border: none; padding: 13px; border-radius: 6px; font-size: 14px; font-weight: 700; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px; transition: opacity 0.2s; box-shadow: 0 3px 10px rgba(238,77,45,0.35); }
+    .btn-buynow:hover { opacity: 0.9; }
+
+    /* ===== SECTION BLOCK ===== */
+    .sblock { background: #fff; margin-top: 8px; padding: 14px; }
+    .sblock-title { font-size: 15px; font-weight: 700; color: #212121; margin-bottom: 14px; display: flex; align-items: center; gap: 8px; }
+    .sblock-title::before { content: ''; display: block; width: 4px; height: 18px; background: #ee4d2d; border-radius: 2px; }
+
+    /* ===== REVIEWS ===== */
+    .review-summary { display: flex; align-items: center; gap: 20px; padding: 14px; background: #fff7f5; border-radius: 8px; margin-bottom: 16px; }
+    .review-big-score { text-align: center; }
+    .review-big-score .num { font-size: 44px; font-weight: 900; color: #ee4d2d; line-height: 1; }
+    .review-big-score .outof { font-size: 13px; color: #888; }
+    .review-bars { flex: 1; display: flex; flex-direction: column; gap: 4px; }
+    .rbar-row { display: flex; align-items: center; gap: 8px; font-size: 12px; }
+    .rbar-track { flex: 1; height: 6px; background: #eee; border-radius: 3px; overflow: hidden; }
+    .rbar-fill { height: 100%; background: #f59e0b; border-radius: 3px; }
+    .filter-tags { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
+    .ftag { font-size: 12px; border: 1px solid #ddd; border-radius: 20px; padding: 4px 12px; cursor: pointer; transition: all 0.15s; }
+    .ftag.active, .ftag:hover { border-color: #ee4d2d; color: #ee4d2d; background: #fff5f5; }
+    .review-item { border-bottom: 1px solid #f0f0f0; padding: 14px 0; }
+    .review-item:last-child { border-bottom: none; }
+    .reviewer-info { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+    .reviewer-avatar { width: 36px; height: 36px; border-radius: 50%; object-fit: cover; background: linear-gradient(135deg, #667eea, #764ba2); display: flex; align-items: center; justify-content: center; color: #fff; font-weight: 700; font-size: 14px; flex-shrink: 0; }
+    .reviewer-name { font-size: 13px; font-weight: 600; color: #212121; }
+    .reviewer-date { font-size: 11px; color: #888; }
+    .review-stars { color: #f59e0b; font-size: 12px; margin-bottom: 6px; }
+    .review-variant { font-size: 11px; color: #888; background: #f5f5f5; padding: 2px 8px; border-radius: 3px; display: inline-block; margin-bottom: 6px; }
+    .review-text { font-size: 13px; color: #333; line-height: 1.6; margin-bottom: 8px; }
+    .review-imgs { display: flex; gap: 6px; flex-wrap: wrap; }
+    .review-imgs img { width: 72px; height: 72px; object-fit: cover; border-radius: 6px; border: 1px solid #eee; cursor: pointer; }
+    .review-helpful { display: flex; align-items: center; gap: 14px; margin-top: 8px; }
+    .review-helpful span { font-size: 12px; color: #888; }
+    .review-helpful button { font-size: 12px; color: #888; background: none; border: 1px solid #ddd; padding: 3px 10px; border-radius: 10px; cursor: pointer; }
+
+    /* ===== TIKTOK SECTION ===== */
+    .tiktok-section { background: #fff; margin-top: 8px; padding: 14px; }
+    .tiktok-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
+    .tiktok-brand { display: flex; align-items: center; gap: 10px; }
+    .tiktok-avatar { width: 44px; height: 44px; border-radius: 50%; background: linear-gradient(135deg, #010101, #333); display: flex; align-items: center; justify-content: center; }
+    .tiktok-name { font-size: 14px; font-weight: 700; }
+    .tiktok-stats { display: flex; gap: 16px; font-size: 12px; color: #666; }
+    .tiktok-stats span strong { color: #212121; font-size: 13px; }
+    .follow-btn { background: #ee4d2d; color: #fff; border: none; padding: 7px 20px; border-radius: 4px; font-size: 13px; font-weight: 700; cursor: pointer; }
+    .tiktok-score-row { display: flex; gap: 20px; font-size: 12px; color: #666; flex-wrap: wrap; }
+    .tiktok-score-row div { display: flex; flex-direction: column; }
+    .tiktok-score-row div strong { font-size: 14px; color: #212121; }
+
+    /* ===== PRODUCT DESCRIPTION ===== */
+    .desc-content { font-size: 13px; line-height: 1.8; color: #333; }
+    .desc-content h4 { font-size: 14px; font-weight: 700; color: #212121; margin: 14px 0 6px; }
+    .desc-content ul { padding-left: 16px; }
+    .desc-content ul li { margin-bottom: 4px; }
+    .desc-content .highlight { background: linear-gradient(135deg, #ff6b6b, #ee4d2d); color: #fff; padding: 12px 16px; border-radius: 8px; font-weight: 700; text-align: center; margin: 14px 0; font-size: 14px; }
+    .desc-imgs { display: flex; flex-direction: column; gap: 6px; margin: 14px 0; }
+    .desc-imgs img { width: 100%; border-radius: 8px; }
+    .desc-features-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 12px 0; }
+    .dfeat { background: #f9f0ff; border-radius: 8px; padding: 12px; text-align: center; }
+    .dfeat i { font-size: 22px; color: #c93fd0; margin-bottom: 6px; }
+    .dfeat p { font-size: 11px; color: #555; font-weight: 600; }
+
+    /* ===== COMMITMENT ===== */
+    .commit-box { background: linear-gradient(135deg, #fff8e1, #fffde7); border: 2px solid #f59e0b; border-radius: 10px; padding: 16px; margin: 8px 0; }
+    .commit-title { color: #e65100; font-size: 15px; font-weight: 800; text-align: center; margin-bottom: 12px; }
+    .commit-items { display: flex; flex-direction: column; gap: 8px; }
+    .commit-item { display: flex; align-items: flex-start; gap: 10px; font-size: 13px; }
+    .commit-item i { color: #27ae60; font-size: 14px; margin-top: 2px; }
+
+    /* ===== DEAL SECTION ===== */
+    .deal-section { background: linear-gradient(135deg, #ee4d2d, #ff7043); margin-top: 8px; padding: 16px; }
+    .deal-title { color: #ffd700; font-size: 16px; font-weight: 900; text-align: center; margin-bottom: 4px; }
+    .deal-subtitle { color: #fff; font-size: 12px; text-align: center; margin-bottom: 12px; opacity: 0.9; }
+    .deal-product { background: rgba(255,255,255,0.15); border-radius: 10px; padding: 14px; display: flex; gap: 12px; align-items: center; }
+    .deal-img { width: 90px; height: 90px; object-fit: contain; background: rgba(255,255,255,0.1); border-radius: 8px; }
+    .deal-info { flex: 1; color: #fff; }
+    .deal-name { font-size: 13px; font-weight: 700; margin-bottom: 6px; }
+    .deal-price-row { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+    .deal-price { font-size: 20px; font-weight: 900; color: #ffd700; }
+    .deal-old { font-size: 12px; text-decoration: line-through; opacity: 0.7; }
+    .deal-disc { background: #ffd700; color: #ee4d2d; font-size: 11px; font-weight: 800; padding: 2px 7px; border-radius: 8px; }
+    .deal-countdown { display: flex; align-items: center; gap: 6px; font-size: 12px; }
+    .deal-countdown span.label { opacity: 0.85; }
+    .deal-countdown .timer { background: rgba(0,0,0,0.3); padding: 3px 7px; border-radius: 4px; font-weight: 800; font-size: 14px; font-variant-numeric: tabular-nums; }
+
+    /* ===== ORDER FORM ===== */
+    .order-form-section { background: #fff; margin-top: 8px; padding: 16px; }
+    .order-form-title { font-size: 15px; font-weight: 800; color: #ee4d2d; text-align: center; margin-bottom: 4px; }
+    .order-form-sub { font-size: 12px; color: #888; text-align: center; margin-bottom: 16px; }
+    .oform-group { margin-bottom: 12px; }
+    .oform-group label { display: block; font-size: 12px; font-weight: 600; color: #555; margin-bottom: 5px; }
+    .oform-group label span { color: #ee4d2d; }
+    .oform-group input, .oform-group select, .oform-group textarea { width: 100%; border: 1.5px solid #e0e0e0; border-radius: 6px; padding: 10px 12px; font-size: 14px; outline: none; transition: border-color 0.2s; font-family: inherit; }
+    .oform-group input:focus, .oform-group select:focus, .oform-group textarea:focus { border-color: #ee4d2d; box-shadow: 0 0 0 3px rgba(238,77,45,0.1); }
+    .form-row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .variant-select-row { display: flex; flex-wrap: wrap; gap: 8px; }
+    .vsel { border: 1.5px solid #e0e0e0; border-radius: 6px; padding: 7px 14px; font-size: 13px; cursor: pointer; transition: all 0.15s; }
+    .vsel.active { border-color: #ee4d2d; color: #ee4d2d; background: #fff5f5; }
+    .btn-order { width: 100%; background: linear-gradient(135deg, #ee4d2d, #ff7043); color: #fff; border: none; padding: 15px; border-radius: 8px; font-size: 16px; font-weight: 800; cursor: pointer; margin-top: 8px; box-shadow: 0 4px 15px rgba(238,77,45,0.4); transition: transform 0.2s, box-shadow 0.2s; display: flex; align-items: center; justify-content: center; gap: 8px; }
+    .btn-order:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(238,77,45,0.5); }
+    .btn-order:active { transform: translateY(0); }
+    .guarantee-strip { display: flex; justify-content: center; gap: 20px; padding: 10px 0; flex-wrap: wrap; }
+    .gstrip-item { display: flex; align-items: center; gap: 5px; font-size: 11px; color: #555; }
+    .gstrip-item i { color: #27ae60; }
+
+    /* ===== FOOTER ===== */
+    .page-footer { background: #f5f5f5; padding: 16px; text-align: center; font-size: 12px; color: #888; border-top: 1px solid #e8e8e8; }
+    .page-footer strong { color: #ee4d2d; }
+
+    /* ===== STICKY BOTTOM ===== */
+    .sticky-bottom { position: fixed; bottom: 0; left: 0; right: 0; background: #fff; border-top: 1px solid #e8e8e8; padding: 10px 16px; display: flex; gap: 10px; z-index: 200; max-width: 780px; margin: 0 auto; left: 50%; transform: translateX(-50%); width: 100%; box-shadow: 0 -2px 12px rgba(0,0,0,0.1); }
+    .sticky-addcart { flex: 1; background: #fff5f5; border: 1.5px solid #ee4d2d; color: #ee4d2d; padding: 11px; border-radius: 6px; font-size: 13px; font-weight: 700; cursor: pointer; }
+    .sticky-buynow { flex: 1.5; background: linear-gradient(135deg, #ee4d2d, #ff7043); color: #fff; border: none; padding: 11px; border-radius: 6px; font-size: 13px; font-weight: 700; cursor: pointer; }
+
+    /* ===== TOAST ===== */
+    .toast { position: fixed; top: 60px; left: 50%; transform: translateX(-50%) translateY(-20px); background: rgba(0,0,0,0.8); color: #fff; padding: 10px 20px; border-radius: 20px; font-size: 13px; z-index: 999; opacity: 0; transition: all 0.3s; pointer-events: none; white-space: nowrap; }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    /* ===== IMAGE MODAL ===== */
+    .img-modal { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.9); z-index: 1000; align-items: center; justify-content: center; }
+    .img-modal.open { display: flex; }
+    .img-modal img { max-width: 90vw; max-height: 90vh; object-fit: contain; border-radius: 8px; }
+    .img-modal-close { position: absolute; top: 16px; right: 16px; color: #fff; font-size: 28px; cursor: pointer; background: rgba(255,255,255,0.2); width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center; }
+
+    @media (max-width: 500px) {
+      .deal-product { flex-direction: column; text-align: center; }
+      .deal-price-row { justify-content: center; }
+      .deal-countdown { justify-content: center; }
+      .form-row2 { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="header">
+  <div class="header-inner">
+    <div class="search-wrap">
+      <i class="fa fa-search"></i>
+      <input type="text" placeholder="Đèn bắt muỗi" value="Đèn bắt muỗi" />
+    </div>
+    <div class="header-icons">
+      <a href="#"><i class="fa fa-share-alt"></i></a>
+      <a href="#" style="position:relative"><i class="fa fa-bell"></i><span class="hbadge">3</span></a>
+      <a href="#" style="position:relative"><i class="fa fa-shopping-cart"></i><span class="hbadge" id="cartBadge">0</span></a>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <!-- HERO BANNER -->
+  <div class="hero-banner">
+    <div class="hero-top">
+      <div class="hero-left">
+        <div class="badge-warranty">BẢO HÀNH 1 ĐỔI 1</div>
+        <div class="hero-features">
+          <div class="hero-feature">ĐÈN BẮT MUỖI</div>
+          <div class="hero-feature" style="font-size:15px">DỄ SỬ DỤNG &amp;</div>
+          <div class="hero-feature" style="font-size:15px">AN TOÀN HIỆU QUẢ</div>
+          <div class="hero-feature small" style="margin-top:6px">
+            <span class="usb-badge">USB</span> CỔNG TIỆN LỢI
+          </div>
+        </div>
+      </div>
+      <div class="hero-right">
+        <img src="https://placehold.co/160x190/ffffff/9b1fa5?text=Đèn+Bắt+Muỗi" alt="Đèn bắt muỗi" />
+      </div>
+    </div>
+    <div class="hero-price-bar">
+      <span class="price-main">119.000đ</span>
+      <span class="price-old">200.000đ</span>
+      <span class="price-save">Giảm 40%</span>
+    </div>
+    <div class="best-price-bar" style="background:linear-gradient(90deg,#ff4757,#ff6b81);color:#fff;text-align:center;font-size:11px;font-weight:700;padding:5px 16px;">
+      ✨ Ưu đãi giá vàng — Giới hạn hôm nay!
+    </div>
+  </div>
+
+  <!-- PRODUCT INFO -->
+  <div class="product-section">
+    <div class="title-badges">
+      <span class="tbadge tbadge-guarantee">Bảo hành 1 đổi 1</span>
+      <span class="tbadge tbadge-authentic">Hàng chính hãng</span>
+    </div>
+    <div class="product-title">
+      [BẢO HÀNH 1 ĐỔI 1] Máy Bắt Muỗi Đèn UV An Toàn &amp; Tiện Dụng &amp; An Toàn Tiện Lợi Hoạt Động Êm Ái Không Gây Tiếng Ồn Máy Bắt Muỗi Điện
+    </div>
+
+    <!-- RATING -->
+    <div class="rating-bar">
+      <span class="rating-score">4.9</span>
+      <span class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i></span>
+      <span class="rating-count">11.234 đánh giá</span>
+      <span class="sold-count">8.600 đã bán</span>
+    </div>
+
+    <!-- SHIPPING -->
+    <div class="shipping-box">
+      <div class="shipping-row">
+        <span class="shipping-label">Vận chuyển</span>
+        <div class="shipping-val">
+          <span class="free-ship">Miễn phí vận chuyển</span>
+          <div style="margin-top:4px;font-size:12px;color:#555">Giảm 500K phí vận chuyển đơn hàng từ 0₫ với tối đa 15500đ/đơn hàng.</div>
+          <div style="margin-top:4px"><span class="free-ship">Free Ship</span></div>
+          <div class="ship-from" style="margin-top:4px">Từ Long Biên đến Nam Từ Liêm</div>
+          <div class="ship-from">Nhận hàng vào: thứ 2, Sep 23 đến thứ 4, Sep 25</div>
+        </div>
+      </div>
+      <div class="shipping-row">
+        <span class="shipping-label">Chính sách đổi trả</span>
+        <span class="shipping-val" style="color:#27ae60"><i class="fa fa-shield-alt"></i> 7 ngày trả hàng miễn phí</span>
+      </div>
+    </div>
+
+    <!-- POLICY TAGS -->
+    <div class="policy-tags">
+      <span class="ptag"><i class="fa fa-redo"></i> Đổi trả 7 ngày</span>
+      <span class="ptag"><i class="fa fa-shield-alt"></i> Hàng chính hãng</span>
+      <span class="ptag"><i class="fa fa-truck"></i> Giao nhanh 2h</span>
+      <span class="ptag"><i class="fa fa-headset"></i> Hỗ trợ 24/7</span>
+    </div>
+
+    <!-- VARIANT -->
+    <div class="variant-box">
+      <div class="variant-label">Phân loại: <span id="selectedVariant">1 MÁY (SỐC)</span></div>
+      <div class="variant-options">
+        <div class="vopt active" onclick="selectVariant(this, '1 MÁY (SỐC)')">1 MÁY (SỐC)<br/><small style="color:#ee4d2d;font-weight:700">119.000đ</small></div>
+        <div class="vopt" onclick="selectVariant(this, 'COMBO 2 MÁY')">COMBO 2 MÁY<br/><small style="color:#ee4d2d;font-weight:700">199.000đ</small></div>
+        <div class="vopt" onclick="selectVariant(this, 'COMBO 3 MÁY')">COMBO 3 MÁY<br/><small style="color:#ee4d2d;font-weight:700">279.000đ</small></div>
+      </div>
+    </div>
+
+    <!-- QUANTITY -->
+    <div class="qty-row">
+      <span class="qty-label">Số lượng</span>
+      <div class="qty-ctrl">
+        <button onclick="changeQty(-1)">−</button>
+        <input type="number" id="qtyInput" value="1" min="1" max="99" />
+        <button onclick="changeQty(1)">+</button>
+      </div>
+      <span class="qty-stock">Còn 567 sản phẩm</span>
+    </div>
+
+    <!-- ACTION BUTTONS -->
+    <div class="action-btns">
+      <button class="btn-addcart" onclick="addToCart()"><i class="fa fa-cart-plus"></i> Thêm Vào Giỏ Hàng</button>
+      <button class="btn-buynow" onclick="buyNow()"><i class="fa fa-bolt"></i> Mua Ngay</button>
+    </div>
+  </div>
+
+  <!-- TIKTOK SHOP BLOCK -->
+  <div class="tiktok-section">
+    <div class="tiktok-header">
+      <div class="tiktok-brand">
+        <div class="tiktok-avatar"><i class="fab fa-tiktok" style="color:#fff;font-size:20px"></i></div>
+        <div>
+          <div class="tiktok-name">BIGSTORE666</div>
+          <div style="font-size:11px;color:#888">TikTok Shop chính thức</div>
+        </div>
+      </div>
+      <button class="follow-btn">+ Theo dõi</button>
+    </div>
+    <div class="tiktok-score-row">
+      <div><strong>68</strong><span style="font-size:11px">Video</span></div>
+      <div><strong>57K</strong><span style="font-size:11px">Người theo dõi</span></div>
+      <div><strong>100%</strong><span style="font-size:11px">Phản hồi tốt</span></div>
+      <div><strong>98%</strong><span style="font-size:11px">Giao đúng hạn</span></div>
+    </div>
+  </div>
+
+  <!-- CUSTOMER REVIEWS -->
+  <div class="sblock">
+    <div class="sblock-title">Đánh giá từ khách hàng</div>
+
+    <div class="review-summary">
+      <div class="review-big-score">
+        <div class="num">4.9</div>
+        <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i></div>
+        <div class="outof">trên 5</div>
+      </div>
+      <div class="review-bars">
+        <div class="rbar-row"><span>5★</span><div class="rbar-track"><div class="rbar-fill" style="width:92%"></div></div><span style="color:#888">92%</span></div>
+        <div class="rbar-row"><span>4★</span><div class="rbar-track"><div class="rbar-fill" style="width:5%"></div></div><span style="color:#888">5%</span></div>
+        <div class="rbar-row"><span>3★</span><div class="rbar-track"><div class="rbar-fill" style="width:2%"></div></div><span style="color:#888">2%</span></div>
+        <div class="rbar-row"><span>2★</span><div class="rbar-track"><div class="rbar-fill" style="width:1%"></div></div><span style="color:#888">1%</span></div>
+        <div class="rbar-row"><span>1★</span><div class="rbar-track"><div class="rbar-fill" style="width:0%"></div></div><span style="color:#888">0%</span></div>
+      </div>
+    </div>
+
+    <div class="filter-tags">
+      <span class="ftag active">Tất cả (11.234)</span>
+      <span class="ftag">5 Sao (10.330)</span>
+      <span class="ftag">Có hình ảnh</span>
+      <span class="ftag">1 MÁY</span>
+      <span class="ftag">COMBO 2</span>
+    </div>
+
+    <!-- Review 1 -->
+    <div class="review-item">
+      <div class="reviewer-info">
+        <div class="reviewer-avatar">T</div>
+        <div>
+          <div class="reviewer-name">Thanh Huyền</div>
+          <div class="reviewer-date">4 ngày trước</div>
+        </div>
+      </div>
+      <div class="review-stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+      <div class="review-variant">Phân loại: 1 MÁY (SỐC)</div>
+      <div class="review-text">Sản phẩm đến đúng mô tả! Nhỏ gọn + sạc cổng USB, cắm vào là dùng ngay. Nhà mình nuôi thú cưng mà muỗi rất nhiều, từ khi dùng đèn này ít thấy muỗi hẳn. Đóng gói cẩn thận, shop giao nhanh 🥰</div>
+      <div class="review-imgs">
+        <img src="https://placehold.co/72x72/9b1fa5/ffffff?text=SP" alt="review" onclick="openImgModal(this.src)" />
+        <img src="https://placehold.co/72x72/c93fd0/ffffff?text=SP" alt="review" onclick="openImgModal(this.src)" />
+        <img src="https://placehold.co/72x72/e472ea/ffffff?text=SP" alt="review" onclick="openImgModal(this.src)" />
+      </div>
+      <div class="review-helpful">
+        <span>Hữu ích không?</span>
+        <button onclick="likeReview(this)"><i class="fa fa-thumbs-up"></i> Có (23)</button>
+      </div>
+    </div>
+
+    <!-- Review 2 -->
+    <div class="review-item">
+      <div class="reviewer-info">
+        <div class="reviewer-avatar" style="background:linear-gradient(135deg,#f093fb,#f5576c)">Anh Nhi</div>
+        <div>
+          <div class="reviewer-name">Anh Nhi</div>
+          <div class="reviewer-date">1 tuần trước</div>
+        </div>
+      </div>
+      <div class="review-stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+      <div class="review-variant">Phân loại: COMBO 2 MÁY</div>
+      <div class="review-text">Công dụng: tiêu diệt muỗi, nhỏ gọn, tiện lợi, shop nhiệt tình hỗ trợ tiktok shopee van hỗ trợ hàng.</div>
+      <div class="review-imgs">
+        <img src="https://placehold.co/72x72/4facfe/ffffff?text=✓" alt="review" onclick="openImgModal(this.src)" />
+        <img src="https://placehold.co/72x72/43e97b/ffffff?text=✓" alt="review" onclick="openImgModal(this.src)" />
+      </div>
+      <div class="review-helpful">
+        <span>Hữu ích không?</span>
+        <button onclick="likeReview(this)"><i class="fa fa-thumbs-up"></i> Có (15)</button>
+      </div>
+    </div>
+
+    <!-- Review 3 -->
+    <div class="review-item">
+      <div class="reviewer-info">
+        <div class="reviewer-avatar" style="background:linear-gradient(135deg,#f7971e,#ffd200)">V</div>
+        <div>
+          <div class="reviewer-name">Văn Dũng</div>
+          <div class="reviewer-date">10 ngày trước</div>
+        </div>
+      </div>
+      <div class="review-stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+      <div class="review-variant">Phân loại: 1 MÁY (SỐC)</div>
+      <div class="review-text">Đóng gói cẩn thận. Cảm ơn shop đã giao hàng nhanh và xử lý chúng ta cùng tốt lắm.</div>
+      <div style="font-size:11px;color:#888;margin-top:4px">Thái độ: Tốt | Hiệu quả: Tốt</div>
+      <div class="review-helpful">
+        <span>Hữu ích không?</span>
+        <button onclick="likeReview(this)"><i class="fa fa-thumbs-up"></i> Có (8)</button>
+      </div>
+    </div>
+
+    <!-- Review 4 -->
+    <div class="review-item">
+      <div class="reviewer-info">
+        <div class="reviewer-avatar" style="background:linear-gradient(135deg,#0f9b58,#00bf8f)">H</div>
+        <div>
+          <div class="reviewer-name">Hoàng Anh</div>
+          <div class="reviewer-date">2 tuần trước</div>
+        </div>
+      </div>
+      <div class="review-stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="far fa-star"></i></div>
+      <div class="review-text">Shop tư vấn ổn. Cảm ơn thanh toán tập tành tốt ổn á.</div>
+    </div>
+
+    <!-- Review 5 -->
+    <div class="review-item">
+      <div class="reviewer-info">
+        <div class="reviewer-avatar" style="background:linear-gradient(135deg,#6a3093,#a044ff)">M</div>
+        <div>
+          <div class="reviewer-name">Mai Duyên</div>
+          <div class="reviewer-date">3 tuần trước</div>
+        </div>
+      </div>
+      <div class="review-stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+      <div class="review-text">Cô này mình đặt hàng lần này. Lần sau mua tặng ban bạn của mình hỏi đặt không thấy shop, đặt tặng. Cô thích lắm.</div>
+    </div>
+
+    <div style="text-align:center;margin-top:14px">
+      <button style="border:1px solid #ee4d2d;color:#ee4d2d;background:#fff;padding:9px 28px;border-radius:4px;font-size:13px;cursor:pointer;font-weight:600">Xem thêm đánh giá <i class="fa fa-chevron-down"></i></button>
+    </div>
+  </div>
+
+  <!-- PRODUCT DESCRIPTION -->
+  <div class="sblock">
+    <div class="sblock-title">Giới thiệu về sản phẩm này</div>
+    <div class="desc-imgs">
+      <img src="https://placehold.co/750x420/9b1fa5/ffffff?text=Đèn+Bắt+Muỗi+UV+Hiệu+Quả" alt="product" />
+      <img src="https://placehold.co/750x420/c93fd0/ffffff?text=An+Toàn+Cho+Gia+Đình" alt="product" />
+    </div>
+    <div class="desc-features-grid">
+      <div class="dfeat"><i class="fa fa-plug"></i><p>Sạc USB tiện lợi</p></div>
+      <div class="dfeat"><i class="fa fa-volume-mute"></i><p>Hoàn toàn yên lặng</p></div>
+      <div class="dfeat"><i class="fa fa-shield-alt"></i><p>An toàn không hóa chất</p></div>
+      <div class="dfeat"><i class="fa fa-leaf"></i><p>Tiết kiệm điện 2W</p></div>
+    </div>
+    <div class="desc-content">
+      <h4>1. Thông tin sản phẩm</h4>
+      <ul>
+        <li>Vật liệu: Nhựa ABS</li>
+        <li>Màu sắc: Trắng</li>
+        <li>Công suất đèn: 2W</li>
+        <li>Điện áp đèn mực: DV 5V 1A</li>
+        <li>Thời gian dùng – sạc đầy: 1h</li>
+      </ul>
+      <h4>2. Chức năng sản phẩm</h4>
+      <ul>
+        <li>Diệt muỗi và muỗi cắn</li>
+        <li>Điện lưới dùng chung</li>
+        <li>Chứa bình trong phòng</li>
+        <li>Làm ngủ trong phòng</li>
+      </ul>
+      <h4>3. Hướng dẫn sử dụng</h4>
+      <div class="desc-content" style="font-size:13px;color:#444">
+        Đặt máy ở giữa phòng (1 đến 1 vuột, 1 vuột²) → Bật điện → Tắt hết đèn để quả hiệu quả nhất! Thời gian bật máy: 119k và 20h.
+      </div>
+
+      <div class="highlight">
+        CAM KẾT<br/>LỖI BÁO 1 ĐỔI 1 MIỄN PHÍ<br/><span style="font-size:12px;font-weight:400">100% ĐỔI TRẢ</span>
+      </div>
+
+      <div style="background:linear-gradient(135deg,#ff4757,#ee4d2d);color:#fff;border-radius:10px;padding:14px 16px;margin-top:12px;text-align:center">
+        <div style="font-size:13px;font-weight:800;color:#ffd700">Deal hot! Mua ngay!</div>
+        <div style="font-size:12px;margin:4px 0">Mua từ 2 miễn phí ship</div>
+        <div style="font-size:11px;opacity:0.85">Giảm thêm 10%</div>
+        <div style="font-size:13px;font-weight:800;margin-top:6px">ĐÈN BẮT MUỖI</div>
+        <div style="display:flex;justify-content:center;align-items:center;gap:8px;margin-top:4px">
+          <span style="font-size:16px;font-weight:900;color:#ffd700">119k</span>
+          <span style="font-size:11px;text-decoration:line-through;opacity:0.7">+ 30k ship</span>
+          <span style="background:#ffd700;color:#ee4d2d;font-size:10px;font-weight:800;padding:2px 6px;border-radius:8px">Giảm 70%</span>
+        </div>
+        <div style="font-size:11px;margin-top:6px;opacity:0.85">Siêu sale chỉ dành riêng cho bạn</div>
+        <div style="font-size:11px;margin-top:2px;opacity:0.7">Có hiệu lực đến hết ngày hôm nay</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- COMMITMENT -->
+  <div class="sblock">
+    <div class="commit-box">
+      <div class="commit-title">🛡 CAM KẾT CỦA BIGSTORE666</div>
+      <div class="commit-items">
+        <div class="commit-item"><i class="fa fa-check-circle"></i><span><strong>BẢO HÀNH 1 ĐỔI 1:</strong> Lỗi sản xuất trong 12 tháng đổi máy mới ngay</span></div>
+        <div class="commit-item"><i class="fa fa-check-circle"></i><span><strong>HOÀN TIỀN 100%</strong> nếu sản phẩm không đúng mô tả</span></div>
+        <div class="commit-item"><i class="fa fa-check-circle"></i><span><strong>MIỄN PHÍ VẬN CHUYỂN</strong> khi mua từ 2 sản phẩm trở lên</span></div>
+        <div class="commit-item"><i class="fa fa-check-circle"></i><span><strong>HỖ TRỢ 24/7</strong> qua hotline và TikTok Shop</span></div>
+        <div class="commit-item"><i class="fa fa-check-circle"></i><span><strong>GIAO HÀNG NHANH</strong> 2-3 ngày toàn quốc</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- DEAL SECTION (FLASH SALE) -->
+  <div class="deal-section">
+    <div class="deal-title">⚡ DEAL SỐC — MUA NGAY!</div>
+    <div class="deal-subtitle">Ưu đãi kết thúc sau</div>
+    <div class="deal-product">
+      <img class="deal-img" src="https://placehold.co/90x90/ffffff/9b1fa5?text=Đèn UV" alt="Đèn bắt muỗi" />
+      <div class="deal-info">
+        <div class="deal-name">Đèn Bắt Muỗi UV — BẢO HÀNH 1 ĐỔI 1</div>
+        <div class="deal-price-row">
+          <span class="deal-price">119.000đ</span>
+          <span class="deal-old">200.000đ</span>
+          <span class="deal-disc">-40%</span>
+        </div>
+        <div class="deal-countdown">
+          <span class="label">Kết thúc sau:</span>
+          <span class="timer" id="dh">00</span>:
+          <span class="timer" id="dm">00</span>:
+          <span class="timer" id="ds">00</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ORDER FORM -->
+  <div class="order-form-section" id="orderForm">
+    <div class="order-form-title">🛒 ĐẶT HÀNG NGAY — GIAO NHANH 2-3 NGÀY</div>
+    <div class="order-form-sub">Điền thông tin để nhận hàng — Thanh toán khi nhận hàng (COD)</div>
+
+    <form onsubmit="submitOrder(event)">
+      <div class="form-row2">
+        <div class="oform-group"><label>Họ và tên <span>*</span></label><input type="text" placeholder="Nguyễn Văn A" required /></div>
+        <div class="oform-group"><label>Số điện thoại <span>*</span></label><input type="tel" placeholder="0912 345 678" required /></div>
+      </div>
+      <div class="oform-group"><label>Địa chỉ nhận hàng <span>*</span></label><input type="text" placeholder="Số nhà, tên đường, phường/xã" required /></div>
+      <div class="form-row2">
+        <div class="oform-group">
+          <label>Tỉnh/Thành phố <span>*</span></label>
+          <select required>
+            <option value="">Chọn tỉnh/thành</option>
+            <option>TP. Hồ Chí Minh</option><option>Hà Nội</option><option>Đà Nẵng</option>
+            <option>Cần Thơ</option><option>Bình Dương</option><option>Đồng Nai</option>
+            <option>Hải Phòng</option><option>Bà Rịa - Vũng Tàu</option>
+          </select>
+        </div>
+        <div class="oform-group"><label>Quận/Huyện <span>*</span></label><input type="text" placeholder="Quận 7" required /></div>
+      </div>
+
+      <div class="oform-group">
+        <label>Chọn sản phẩm <span>*</span></label>
+        <div class="variant-select-row" id="formVariants">
+          <div class="vsel active" onclick="selectFormVariant(this,'1 MÁY - 119.000đ')">1 MÁY (SỐC)<br/><small style="color:#ee4d2d;font-weight:700">119.000đ</small></div>
+          <div class="vsel" onclick="selectFormVariant(this,'COMBO 2 - 199.000đ')">COMBO 2 MÁY<br/><small style="color:#ee4d2d;font-weight:700">199.000đ</small></div>
+          <div class="vsel" onclick="selectFormVariant(this,'COMBO 3 - 279.000đ')">COMBO 3 MÁY<br/><small style="color:#ee4d2d;font-weight:700">279.000đ</small></div>
+        </div>
+      </div>
+
+      <div class="oform-group">
+        <label>Số lượng</label>
+        <div class="qty-ctrl" style="width:120px">
+          <button type="button" onclick="changeFormQty(-1)">−</button>
+          <input type="number" id="formQty" value="1" min="1" max="99" />
+          <button type="button" onclick="changeFormQty(1)">+</button>
+        </div>
+      </div>
+
+      <div class="oform-group"><label>Ghi chú</label><textarea rows="2" placeholder="Ghi chú thêm cho đơn hàng..."></textarea></div>
+
+      <button type="submit" class="btn-order">
+        <i class="fa fa-shopping-bag"></i> ĐẶT HÀNG NGAY — THANH TOÁN KHI NHẬN
+      </button>
+    </form>
+
+    <div class="guarantee-strip">
+      <div class="gstrip-item"><i class="fa fa-shield-alt"></i> Bảo hành 1 đổi 1</div>
+      <div class="gstrip-item"><i class="fa fa-truck"></i> Giao nhanh 2-3 ngày</div>
+      <div class="gstrip-item"><i class="fa fa-lock"></i> Thanh toán COD an toàn</div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <div class="page-footer">
+    <p style="margin-bottom:4px">📍 Số 37 phố 944 tổ Thôn Nguyên Chi Thanh — Hà Nội</p>
+    <p>📧 <strong>bigstore666@gmail.com</strong></p>
+    <p style="margin-top:8px;font-size:11px">© 2026 BigStore666. Bảo lưu mọi quyền.</p>
+  </div>
+
+</div><!-- end .wrap -->
+
+<!-- STICKY BOTTOM -->
+<div class="sticky-bottom">
+  <button class="sticky-addcart" onclick="addToCart()"><i class="fa fa-cart-plus"></i> Thêm giỏ hàng</button>
+  <button class="sticky-buynow" onclick="document.getElementById('orderForm').scrollIntoView({behavior:'smooth'})"><i class="fa fa-bolt"></i> Đặt hàng ngay — COD</button>
+</div>
+
+<!-- IMAGE MODAL -->
+<div class="img-modal" id="imgModal" onclick="closeImgModal()">
+  <span class="img-modal-close"><i class="fa fa-times"></i></span>
+  <img id="modalImg" src="" alt="review" />
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<script>
+  // ===== CART =====
+  let cartCount = 0;
+  function updateCartBadge() { document.getElementById('cartBadge').textContent = cartCount; }
+  function addToCart() {
+    cartCount++;
+    updateCartBadge();
+    showToast('Đã thêm vào giỏ hàng!');
+  }
+  function buyNow() {
+    cartCount++;
+    updateCartBadge();
+    document.getElementById('orderForm').scrollIntoView({ behavior: 'smooth' });
+  }
+
+  // ===== VARIANT =====
+  function selectVariant(el, name) {
+    document.querySelectorAll('.vopt').forEach(v => v.classList.remove('active'));
+    el.classList.add('active');
+    document.getElementById('selectedVariant').textContent = name;
+  }
+  function selectFormVariant(el, name) {
+    document.querySelectorAll('.vsel').forEach(v => v.classList.remove('active'));
+    el.classList.add('active');
+  }
+
+  // ===== QUANTITY =====
+  function changeQty(d) {
+    const el = document.getElementById('qtyInput');
+    const v = Math.max(1, Math.min(99, parseInt(el.value) + d));
+    el.value = v;
+  }
+  function changeFormQty(d) {
+    const el = document.getElementById('formQty');
+    const v = Math.max(1, Math.min(99, parseInt(el.value) + d));
+    el.value = v;
+  }
+
+  // ===== ORDER =====
+  function submitOrder(e) {
+    e.preventDefault();
+    const formEl = e.target;
+    formEl.innerHTML = `
+      <div style="text-align:center;padding:40px 20px">
+        <div style="font-size:56px;margin-bottom:12px">🎉</div>
+        <div style="font-size:18px;font-weight:800;color:#27ae60;margin-bottom:8px">Đặt hàng thành công!</div>
+        <div style="font-size:14px;color:#555;margin-bottom:8px">Cảm ơn bạn đã tin tưởng BigStore666!</div>
+        <div style="font-size:13px;color:#888;margin-bottom:16px">Chúng tôi sẽ gọi xác nhận đơn hàng trong vòng <strong>30 phút</strong>.</div>
+        <div style="background:#f9f9f9;border-radius:8px;padding:14px;font-size:13px;text-align:left">
+          <div>📦 Mã đơn hàng: <strong style="color:#ee4d2d">#BS${Math.floor(Math.random()*900000+100000)}</strong></div>
+          <div style="margin-top:6px">📬 Dự kiến giao hàng: 2-3 ngày làm việc</div>
+          <div style="margin-top:6px">💳 Thanh toán: Khi nhận hàng (COD)</div>
+        </div>
+      </div>`;
+    cartCount = 0;
+    updateCartBadge();
+    showToast('Đặt hàng thành công! Chờ xác nhận nhé!');
+  }
+
+  // ===== COUNTDOWN =====
+  function startCountdown() {
+    const end = new Date();
+    end.setHours(23, 59, 59, 0);
+    function update() {
+      const now = new Date();
+      const diff = Math.max(0, end - now);
+      const h = Math.floor(diff / 3600000);
+      const m = Math.floor((diff % 3600000) / 60000);
+      const s = Math.floor((diff % 60000) / 1000);
+      const fmt = n => String(n).padStart(2, '0');
+      document.getElementById('dh').textContent = fmt(h);
+      document.getElementById('dm').textContent = fmt(m);
+      document.getElementById('ds').textContent = fmt(s);
+    }
+    update();
+    setInterval(update, 1000);
+  }
+
+  // ===== LIKE REVIEW =====
+  function likeReview(btn) {
+    const current = btn.innerHTML.match(/\((\d+)\)/);
+    if (current) {
+      const n = parseInt(current[1]) + 1;
+      btn.innerHTML = `<i class="fa fa-thumbs-up"></i> Có (${n})`;
+      btn.style.borderColor = '#ee4d2d';
+      btn.style.color = '#ee4d2d';
+      btn.disabled = true;
+    }
+  }
+
+  // ===== IMAGE MODAL =====
+  function openImgModal(src) {
+    document.getElementById('modalImg').src = src;
+    document.getElementById('imgModal').classList.add('open');
+  }
+  function closeImgModal() {
+    document.getElementById('imgModal').classList.remove('open');
+  }
+
+  // ===== TOAST =====
+  function showToast(msg) {
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    setTimeout(() => t.classList.remove('show'), 2800);
+  }
+
+  // ===== INIT =====
+  document.addEventListener('DOMContentLoaded', startCountdown);
+</script>
+
+<style>
+  /* Extra padding for sticky bottom */
+  body { padding-bottom: 70px; }
+</style>
+</body>
+</html>

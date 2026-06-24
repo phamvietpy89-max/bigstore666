@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BigStore666 - Điện Tử Công Nghệ Chính Hãng</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+</head>
+<body>
+
+<!-- TOP BAR -->
+<div class="topbar">
+  <div class="container topbar-inner">
+    <span><i class="fa fa-phone"></i> Hotline: <strong>1800 6789</strong> (Miễn phí)</span>
+    <span><i class="fa fa-truck"></i> Miễn phí vận chuyển đơn từ 500K</span>
+    <div class="topbar-right">
+      <a href="login.html"><i class="fa fa-user"></i> Đăng nhập</a>
+      <a href="register.html"><i class="fa fa-user-plus"></i> Đăng ký</a>
+    </div>
+  </div>
+</div>
+
+<!-- HEADER -->
+<header class="header">
+  <div class="container header-inner">
+    <a href="index.html" class="logo">
+      <span class="logo-big">BIG</span><span class="logo-store">STORE</span><span class="logo-num">666</span>
+    </a>
+
+    <div class="search-bar">
+      <input type="text" id="searchInput" placeholder="Tìm kiếm sản phẩm, thương hiệu..." />
+      <button onclick="searchProducts()"><i class="fa fa-search"></i></button>
+    </div>
+
+    <div class="header-actions">
+      <a href="wishlist.html" class="action-btn">
+        <i class="fa fa-heart"></i>
+        <span class="badge" id="wishlistCount">0</span>
+        <small>Yêu thích</small>
+      </a>
+      <a href="cart.html" class="action-btn">
+        <i class="fa fa-shopping-cart"></i>
+        <span class="badge" id="cartCount">0</span>
+        <small>Giỏ hàng</small>
+      </a>
+    </div>
+  </div>
+</header>
+
+<!-- NAVIGATION -->
+<nav class="navbar">
+  <div class="container nav-inner">
+    <div class="category-menu">
+      <button class="cat-toggle" onclick="toggleCatMenu()">
+        <i class="fa fa-bars"></i> Danh mục sản phẩm
+      </button>
+      <ul class="cat-dropdown" id="catDropdown">
+        <li><a href="category.html?cat=dienthoai"><i class="fa fa-mobile-alt"></i> Điện thoại</a></li>
+        <li><a href="category.html?cat=laptop"><i class="fa fa-laptop"></i> Laptop</a></li>
+        <li><a href="category.html?cat=tablet"><i class="fa fa-tablet-alt"></i> Máy tính bảng</a></li>
+        <li><a href="category.html?cat=tai-nghe"><i class="fa fa-headphones"></i> Tai nghe</a></li>
+        <li><a href="category.html?cat=smartwatch"><i class="fa fa-clock"></i> Đồng hồ thông minh</a></li>
+        <li><a href="category.html?cat=phu-kien"><i class="fa fa-plug"></i> Phụ kiện</a></li>
+        <li><a href="category.html?cat=tivi"><i class="fa fa-tv"></i> Tivi</a></li>
+        <li><a href="category.html?cat=may-anh"><i class="fa fa-camera"></i> Máy ảnh</a></li>
+      </ul>
+    </div>
+    <ul class="nav-links">
+      <li><a href="index.html" class="active">Trang chủ</a></li>
+      <li><a href="flash-sale.html"><i class="fa fa-bolt" style="color:#f39c12"></i> Flash Sale</a></li>
+      <li><a href="new-arrivals.html">Hàng mới về</a></li>
+      <li><a href="brands.html">Thương hiệu</a></li>
+      <li><a href="blog.html">Tin tức</a></li>
+      <li><a href="contact.html">Liên hệ</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- HERO BANNER / SLIDER -->
+<section class="hero">
+  <div class="container hero-inner">
+    <div class="slider-wrap">
+      <div class="slides" id="slides">
+        <div class="slide active" style="background: linear-gradient(135deg, #0056b3 0%, #007bff 60%, #00c6ff 100%);">
+          <div class="slide-content">
+            <p class="slide-tag">HOT DEAL</p>
+            <h2>iPhone 16 Pro Max</h2>
+            <p>Giảm đến <strong>5,000,000đ</strong> — Chỉ hôm nay!</p>
+            <a href="product.html?id=1" class="btn-primary">Mua ngay</a>
+          </div>
+          <img src="https://placehold.co/420x280/0056b3/ffffff?text=iPhone+16+Pro" alt="iPhone 16 Pro" />
+        </div>
+        <div class="slide" style="background: linear-gradient(135deg, #155724 0%, #28a745 60%, #85e89d 100%);">
+          <div class="slide-content">
+            <p class="slide-tag">MỚI RA MẮT</p>
+            <h2>Samsung Galaxy S25 Ultra</h2>
+            <p>Trả góp 0% — 24 tháng</p>
+            <a href="product.html?id=2" class="btn-primary">Khám phá</a>
+          </div>
+          <img src="https://placehold.co/420x280/155724/ffffff?text=Galaxy+S25+Ultra" alt="Galaxy S25" />
+        </div>
+        <div class="slide" style="background: linear-gradient(135deg, #6f42c1 0%, #9b59b6 60%, #d7aefb 100%);">
+          <div class="slide-content">
+            <p class="slide-tag">GIÁ TỐT</p>
+            <h2>MacBook Air M4</h2>
+            <p>Từ <strong>24,990,000đ</strong> — Hàng chính hãng</p>
+            <a href="product.html?id=3" class="btn-primary">Xem thêm</a>
+          </div>
+          <img src="https://placehold.co/420x280/6f42c1/ffffff?text=MacBook+Air+M4" alt="MacBook Air" />
+        </div>
+      </div>
+      <button class="slider-btn prev" onclick="changeSlide(-1)">&#10094;</button>
+      <button class="slider-btn next" onclick="changeSlide(1)">&#10095;</button>
+      <div class="dots" id="dots"></div>
+    </div>
+
+    <div class="sidebar-banners">
+      <a href="flash-sale.html" class="side-banner" style="background:linear-gradient(135deg,#e74c3c,#ff6b6b)">
+        <div><i class="fa fa-bolt fa-2x"></i><br/><strong>Flash Sale</strong><br/>Mỗi ngày 12h & 20h</div>
+      </a>
+      <a href="new-arrivals.html" class="side-banner" style="background:linear-gradient(135deg,#16a085,#1abc9c)">
+        <div><i class="fa fa-star fa-2x"></i><br/><strong>Hàng mới về</strong><br/>Cập nhật hàng ngày</div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- CATEGORIES ICONS -->
+<section class="categories section">
+  <div class="container">
+    <h2 class="section-title">Danh mục nổi bật</h2>
+    <div class="cat-grid">
+      <a href="category.html?cat=dienthoai" class="cat-card">
+        <div class="cat-icon"><i class="fa fa-mobile-alt"></i></div>
+        <span>Điện thoại</span>
+      </a>
+      <a href="category.html?cat=laptop" class="cat-card">
+        <div class="cat-icon"><i class="fa fa-laptop"></i></div>
+        <span>Laptop</span>
+      </a>
+      <a href="category.html?cat=tablet" class="cat-card">
+        <div class="cat-icon"><i class="fa fa-tablet-alt"></i></div>
+        <span>Máy tính bảng</span>
+      </a>
+      <a href="category.html?cat=tai-nghe" class="cat-card">
+        <div class="cat-icon"><i class="fa fa-headphones"></i></div>
+        <span>Tai nghe</span>
+      </a>
+      <a href="category.html?cat=smartwatch" class="cat-card">
+        <div class="cat-icon"><i class="fa fa-clock"></i></div>
+        <span>Smartwatch</span>
+      </a>
+      <a href="category.html?cat=tivi" class="cat-card">
+        <div class="cat-icon"><i class="fa fa-tv"></i></div>
+        <span>Tivi</span>
+      </a>
+      <a href="category.html?cat=may-anh" class="cat-card">
+        <div class="cat-icon"><i class="fa fa-camera"></i></div>
+        <span>Máy ảnh</span>
+      </a>
+      <a href="category.html?cat=phu-kien" class="cat-card">
+        <div class="cat-icon"><i class="fa fa-plug"></i></div>
+        <span>Phụ kiện</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- FLASH SALE -->
+<section class="flash-sale section">
+  <div class="container">
+    <div class="section-header-flash">
+      <h2 class="section-title" style="color:#e74c3c"><i class="fa fa-bolt"></i> Flash Sale</h2>
+      <div class="countdown">
+        Kết thúc sau: <span id="hours">00</span>:<span id="minutes">00</span>:<span id="seconds">00</span>
+      </div>
+      <a href="flash-sale.html" class="see-all">Xem tất cả &rarr;</a>
+    </div>
+    <div class="product-grid" id="flashSaleProducts"></div>
+  </div>
+</section>
+
+<!-- FEATURED PRODUCTS -->
+<section class="featured section">
+  <div class="container">
+    <div class="section-header">
+      <h2 class="section-title">Sản phẩm nổi bật</h2>
+      <a href="products.html" class="see-all">Xem tất cả &rarr;</a>
+    </div>
+    <div class="tab-buttons">
+      <button class="tab-btn active" onclick="filterProducts('all', this)">Tất cả</button>
+      <button class="tab-btn" onclick="filterProducts('dienthoai', this)">Điện thoại</button>
+      <button class="tab-btn" onclick="filterProducts('laptop', this)">Laptop</button>
+      <button class="tab-btn" onclick="filterProducts('tablet', this)">Tablet</button>
+    </div>
+    <div class="product-grid" id="featuredProducts"></div>
+  </div>
+</section>
+
+<!-- PROMO BANNERS -->
+<section class="promo-banners section">
+  <div class="container promo-grid">
+    <a href="category.html?cat=dienthoai" class="promo-card" style="background:linear-gradient(135deg,#0056b3,#00c6ff)">
+      <div>
+        <h3>Điện thoại cao cấp</h3>
+        <p>Giảm đến 30% — Thương hiệu hàng đầu</p>
+        <span class="btn-outline">Xem ngay</span>
+      </div>
+    </a>
+    <a href="category.html?cat=laptop" class="promo-card" style="background:linear-gradient(135deg,#6f42c1,#d7aefb)">
+      <div>
+        <h3>Laptop Gaming</h3>
+        <p>Cấu hình mạnh — Giá tốt nhất thị trường</p>
+        <span class="btn-outline">Xem ngay</span>
+      </div>
+    </a>
+    <a href="category.html?cat=phu-kien" class="promo-card" style="background:linear-gradient(135deg,#e67e22,#f39c12)">
+      <div>
+        <h3>Phụ kiện chính hãng</h3>
+        <p>Bảo hành 12 tháng — Miễn phí lắp đặt</p>
+        <span class="btn-outline">Xem ngay</span>
+      </div>
+    </a>
+  </div>
+</section>
+
+<!-- NEW ARRIVALS -->
+<section class="new-arrivals section">
+  <div class="container">
+    <div class="section-header">
+      <h2 class="section-title">Hàng mới về</h2>
+      <a href="new-arrivals.html" class="see-all">Xem tất cả &rarr;</a>
+    </div>
+    <div class="product-grid" id="newArrivals"></div>
+  </div>
+</section>
+
+<!-- BRANDS -->
+<section class="brands section">
+  <div class="container">
+    <h2 class="section-title">Thương hiệu uy tín</h2>
+    <div class="brands-grid">
+      <div class="brand-card">Apple</div>
+      <div class="brand-card">Samsung</div>
+      <div class="brand-card">Sony</div>
+      <div class="brand-card">Dell</div>
+      <div class="brand-card">HP</div>
+      <div class="brand-card">Asus</div>
+      <div class="brand-card">Xiaomi</div>
+      <div class="brand-card">Oppo</div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY CHOOSE US -->
+<section class="why-us section">
+  <div class="container why-grid">
+    <div class="why-card">
+      <i class="fa fa-shield-alt"></i>
+      <h4>Hàng chính hãng 100%</h4>
+      <p>Cam kết hàng thật — Đổi mới nếu phát hiện hàng giả</p>
+    </div>
+    <div class="why-card">
+      <i class="fa fa-truck"></i>
+      <h4>Giao hàng toàn quốc</h4>
+      <p>Giao hàng nhanh 2h tại HCM & HN — Toàn quốc 1-3 ngày</p>
+    </div>
+    <div class="why-card">
+      <i class="fa fa-undo-alt"></i>
+      <h4>Đổi trả miễn phí 30 ngày</h4>
+      <p>Không vừa ý đổi ngay — Không cần lý do</p>
+    </div>
+    <div class="why-card">
+      <i class="fa fa-credit-card"></i>
+      <h4>Trả góp 0% lãi suất</h4>
+      <p>Hỗ trợ 12 ngân hàng và ví điện tử</p>
+    </div>
+  </div>
+</section>
+
+<!-- NEWSLETTER -->
+<section class="newsletter">
+  <div class="container newsletter-inner">
+    <div>
+      <h3>Đăng ký nhận ưu đãi</h3>
+      <p>Nhận ngay mã giảm 100K cho đơn hàng đầu tiên!</p>
+    </div>
+    <form class="newsletter-form" onsubmit="subscribeNewsletter(event)">
+      <input type="email" placeholder="Nhập email của bạn..." required />
+      <button type="submit">Đăng ký</button>
+    </form>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="container footer-grid">
+    <div class="footer-col">
+      <div class="footer-logo">
+        <span class="logo-big">BIG</span><span class="logo-store">STORE</span><span class="logo-num">666</span>
+      </div>
+      <p>Hệ thống bán lẻ điện tử công nghệ hàng đầu Việt Nam với hơn 100 chi nhánh toàn quốc.</p>
+      <div class="social-links">
+        <a href="#"><i class="fab fa-facebook"></i></a>
+        <a href="#"><i class="fab fa-youtube"></i></a>
+        <a href="#"><i class="fab fa-tiktok"></i></a>
+        <a href="#"><i class="fab fa-instagram"></i></a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Hỗ trợ khách hàng</h4>
+      <ul>
+        <li><a href="#">Hướng dẫn mua hàng</a></li>
+        <li><a href="#">Chính sách đổi trả</a></li>
+        <li><a href="#">Chính sách bảo hành</a></li>
+        <li><a href="#">Hướng dẫn thanh toán</a></li>
+        <li><a href="#">Tra cứu đơn hàng</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Về BigStore666</h4>
+      <ul>
+        <li><a href="#">Giới thiệu</a></li>
+        <li><a href="#">Tuyển dụng</a></li>
+        <li><a href="#">Tin tức công nghệ</a></li>
+        <li><a href="#">Chương trình khuyến mãi</a></li>
+        <li><a href="#">Liên hệ hợp tác</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Liên hệ</h4>
+      <p><i class="fa fa-phone"></i> Hotline: <strong>1800 6789</strong></p>
+      <p><i class="fa fa-envelope"></i> support@bigstore666.shop</p>
+      <p><i class="fa fa-map-marker-alt"></i> 123 Nguyễn Văn Linh, Q.7, TP.HCM</p>
+      <p><i class="fa fa-clock"></i> 8:00 - 22:00 (Tất cả các ngày)</p>
+      <div class="payment-icons">
+        <span>VISA</span><span>MasterCard</span><span>Momo</span><span>ZaloPay</span>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>&copy; 2026 BigStore666. Bảo lưu mọi quyền. | <a href="#">Chính sách bảo mật</a> | <a href="#">Điều khoản sử dụng</a></p>
+  </div>
+</footer>
+
+<!-- CART SIDEBAR -->
+<div class="cart-overlay" id="cartOverlay" onclick="closeCart()"></div>
+<div class="cart-sidebar" id="cartSidebar">
+  <div class="cart-header">
+    <h3><i class="fa fa-shopping-cart"></i> Giỏ hàng</h3>
+    <button onclick="closeCart()"><i class="fa fa-times"></i></button>
+  </div>
+  <div class="cart-items" id="cartItems"></div>
+  <div class="cart-footer">
+    <div class="cart-total">Tổng tiền: <strong id="cartTotal">0đ</strong></div>
+    <a href="cart.html" class="btn-primary" style="display:block;text-align:center;padding:12px">Xem giỏ hàng</a>
+    <a href="checkout.html" class="btn-checkout" style="display:block;text-align:center;padding:12px;margin-top:8px">Thanh toán ngay</a>
+  </div>
+</div>
+
+<!-- BACK TO TOP -->
+<button class="back-to-top" id="backToTop" onclick="scrollToTop()"><i class="fa fa-arrow-up"></i></button>
+
+<!-- TOAST NOTIFICATION -->
+<div class="toast" id="toast"></div>
+
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Liên hệ - BigStore666</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="page.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+</head>
+<body>
+<div class="topbar"><div class="container topbar-inner">
+  <span><i class="fa fa-phone"></i> Hotline: <strong>1800 6789</strong></span>
+  <div class="topbar-right"><a href="login.html"><i class="fa fa-user"></i> Đăng nhập</a></div>
+</div></div>
+<header class="header"><div class="container header-inner">
+  <a href="index.html" class="logo"><span class="logo-big">BIG</span><span class="logo-store">STORE</span><span class="logo-num">666</span></a>
+  <div class="search-bar"><input type="text" placeholder="Tìm kiếm..." /><button><i class="fa fa-search"></i></button></div>
+  <div class="header-actions">
+    <a href="cart.html" class="action-btn"><i class="fa fa-shopping-cart"></i><span class="badge" id="cartCount">0</span><small>Giỏ hàng</small></a>
+  </div>
+</div></header>
+
+<div class="page-content">
+  <div class="container">
+    <div class="breadcrumb"><a href="index.html">Trang chủ</a> / <span>Liên hệ</span></div>
+    <h1 class="page-title"><i class="fa fa-envelope"></i> Liên hệ với chúng tôi</h1>
+
+    <div class="contact-layout">
+      <div class="contact-info">
+        <div class="contact-card"><i class="fa fa-phone"></i><div><h4>Hotline</h4><p><strong>1800 6789</strong> (Miễn phí)</p><p>8:00 - 22:00 mỗi ngày</p></div></div>
+        <div class="contact-card"><i class="fa fa-envelope"></i><div><h4>Email</h4><p>support@bigstore666.shop</p><p>Phản hồi trong vòng 2 giờ</p></div></div>
+        <div class="contact-card"><i class="fa fa-map-marker-alt"></i><div><h4>Trụ sở chính</h4><p>123 Nguyễn Văn Linh</p><p>Quận 7, TP. Hồ Chí Minh</p></div></div>
+        <div class="contact-card"><i class="fab fa-facebook"></i><div><h4>Facebook</h4><p>facebook.com/bigstore666</p><p>Nhắn tin để được hỗ trợ nhanh</p></div></div>
+
+        <div style="margin-top:24px">
+          <h4 style="margin-bottom:12px;color:var(--primary)">Giờ làm việc</h4>
+          <table style="width:100%;font-size:14px;border-collapse:collapse">
+            <tr><td style="padding:6px 0"><strong>Thứ 2 - Thứ 6</strong></td><td>8:00 - 22:00</td></tr>
+            <tr><td style="padding:6px 0"><strong>Thứ 7 - Chủ nhật</strong></td><td>8:00 - 22:00</td></tr>
+            <tr><td style="padding:6px 0"><strong>Lễ, Tết</strong></td><td>9:00 - 20:00</td></tr>
+          </table>
+        </div>
+      </div>
+
+      <div class="contact-form-wrap">
+        <h3>Gửi tin nhắn cho chúng tôi</h3>
+        <form onsubmit="sendContact(event)">
+          <div class="form-row">
+            <div class="form-group"><label>Họ và tên *</label><input type="text" placeholder="Nguyễn Văn A" required /></div>
+            <div class="form-group"><label>Số điện thoại *</label><input type="tel" placeholder="0912 345 678" required /></div>
+          </div>
+          <div class="form-group"><label>Email *</label><input type="email" placeholder="email@example.com" required /></div>
+          <div class="form-group">
+            <label>Chủ đề</label>
+            <select>
+              <option>Hỏi về sản phẩm</option>
+              <option>Theo dõi đơn hàng</option>
+              <option>Khiếu nại / phản ánh</option>
+              <option>Hợp tác kinh doanh</option>
+              <option>Khác</option>
+            </select>
+          </div>
+          <div class="form-group"><label>Nội dung *</label><textarea rows="5" placeholder="Nhập nội dung tin nhắn..." required></textarea></div>
+          <button type="submit" class="btn-submit">Gửi tin nhắn <i class="fa fa-paper-plane"></i></button>
+        </form>
+      </div>
+    </div>
+
+    <div style="margin-top:40px;border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow)">
+      <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3920.1617539726697!2d106.69899487583727!3d10.732539389396064!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x31752f9bf24b43b7%3A0x2f1c7de1cd7fa2b0!2zTmd1eeG7hW4gVsSDbiBMaW5oLCBUw6JuIFBow7osIFF14bqtbiA3LCBI4buTIENow60gTWluaCwgVmlldG5hbQ!5e0!3m2!1svi!2s!4v1719168000000" width="100%" height="400" style="border:0" allowfullscreen loading="lazy"></iframe>
+    </div>
+  </div>
+</div>
+
+<footer class="footer">
+  <div class="footer-bottom"><p>&copy; 2026 BigStore666. Bảo lưu mọi quyền.</p></div>
+</footer>
+<div class="toast" id="toast"></div>
+<script src="app.js"></script>
+<script>
+function sendContact(e) { e.preventDefault(); showToast('Cảm ơn! Chúng tôi sẽ liên hệ lại trong vòng 2 giờ.'); e.target.reset(); }
+document.addEventListener('DOMContentLoaded', () => updateCartUI());
+</script>
+<style>
+.contact-layout { display: grid; grid-template-columns: 340px 1fr; gap: 32px; }
+.contact-info { display: flex; flex-direction: column; gap: 16px; }
+.contact-card { background: #fff; border-radius: var(--radius); box-shadow: var(--shadow); padding: 18px; display: flex; align-items: flex-start; gap: 14px; }
+.contact-card i { font-size: 22px; color: var(--primary); margin-top: 2px; width: 28px; }
+.contact-card h4 { font-size: 14px; font-weight: 700; margin-bottom: 4px; }
+.contact-card p { font-size: 13px; color: #555; margin: 0; }
+.contact-form-wrap { background: #fff; border-radius: var(--radius); box-shadow: var(--shadow); padding: 28px; }
+.contact-form-wrap h3 { font-size: 18px; font-weight: 700; color: var(--primary); margin-bottom: 20px; }
+@media (max-width: 768px) { .contact-layout { grid-template-columns: 1fr; } }
+</style>
+</body>
+</html>

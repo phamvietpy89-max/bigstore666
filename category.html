@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Danh mục sản phẩm - BigStore666</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="page.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+</head>
+<body>
+<div class="topbar"><div class="container topbar-inner">
+  <span><i class="fa fa-phone"></i> Hotline: <strong>1800 6789</strong></span>
+  <div class="topbar-right"><a href="login.html"><i class="fa fa-user"></i> Đăng nhập</a><a href="register.html"><i class="fa fa-user-plus"></i> Đăng ký</a></div>
+</div></div>
+<header class="header"><div class="container header-inner">
+  <a href="index.html" class="logo"><span class="logo-big">BIG</span><span class="logo-store">STORE</span><span class="logo-num">666</span></a>
+  <div class="search-bar"><input type="text" id="searchInput" placeholder="Tìm kiếm..." /><button onclick="searchProducts()"><i class="fa fa-search"></i></button></div>
+  <div class="header-actions">
+    <a href="wishlist.html" class="action-btn"><i class="fa fa-heart"></i><span class="badge" id="wishlistCount">0</span><small>Yêu thích</small></a>
+    <a href="cart.html" class="action-btn"><i class="fa fa-shopping-cart"></i><span class="badge" id="cartCount">0</span><small>Giỏ hàng</small></a>
+  </div>
+</div></header>
+
+<div class="page-content">
+  <div class="container">
+    <div class="breadcrumb" id="breadcrumb"><a href="index.html">Trang chủ</a> / <span id="catTitle">Danh mục</span></div>
+    <div class="category-page-layout">
+      <aside class="filter-sidebar">
+        <h3><i class="fa fa-filter"></i> Bộ lọc</h3>
+        <div class="filter-group">
+          <h4>Khoảng giá</h4>
+          <label><input type="radio" name="price" value="all" checked onchange="applyFilter()" /> Tất cả</label>
+          <label><input type="radio" name="price" value="0-5" onchange="applyFilter()" /> Dưới 5 triệu</label>
+          <label><input type="radio" name="price" value="5-15" onchange="applyFilter()" /> 5 - 15 triệu</label>
+          <label><input type="radio" name="price" value="15-30" onchange="applyFilter()" /> 15 - 30 triệu</label>
+          <label><input type="radio" name="price" value="30+" onchange="applyFilter()" /> Trên 30 triệu</label>
+        </div>
+        <div class="filter-group">
+          <h4>Thương hiệu</h4>
+          <label><input type="checkbox" value="apple" onchange="applyFilter()" /> Apple</label>
+          <label><input type="checkbox" value="samsung" onchange="applyFilter()" /> Samsung</label>
+          <label><input type="checkbox" value="sony" onchange="applyFilter()" /> Sony</label>
+          <label><input type="checkbox" value="dell" onchange="applyFilter()" /> Dell</label>
+          <label><input type="checkbox" value="asus" onchange="applyFilter()" /> Asus</label>
+        </div>
+        <div class="filter-group">
+          <h4>Đánh giá</h4>
+          <label><input type="radio" name="rating" value="all" checked onchange="applyFilter()" /> Tất cả</label>
+          <label><input type="radio" name="rating" value="4" onchange="applyFilter()" /> <span style="color:#f39c12">★★★★</span> trở lên</label>
+          <label><input type="radio" name="rating" value="4.5" onchange="applyFilter()" /> <span style="color:#f39c12">★★★★½</span> trở lên</label>
+        </div>
+      </aside>
+      <div class="category-main">
+        <div class="sort-bar">
+          <span id="resultCount">Đang tải...</span>
+          <div>
+            <span>Sắp xếp: </span>
+            <select onchange="sortProducts(this.value)">
+              <option value="default">Phổ biến</option>
+              <option value="price-asc">Giá tăng dần</option>
+              <option value="price-desc">Giá giảm dần</option>
+              <option value="rating">Đánh giá cao nhất</option>
+              <option value="newest">Mới nhất</option>
+            </select>
+          </div>
+        </div>
+        <div class="product-grid" id="catProducts"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="cart-overlay" id="cartOverlay" onclick="closeCart()"></div>
+<div class="cart-sidebar" id="cartSidebar">
+  <div class="cart-header"><h3><i class="fa fa-shopping-cart"></i> Giỏ hàng</h3><button onclick="closeCart()"><i class="fa fa-times"></i></button></div>
+  <div class="cart-items" id="cartItems"></div>
+  <div class="cart-footer">
+    <div class="cart-total">Tổng tiền: <strong id="cartTotal">0đ</strong></div>
+    <a href="cart.html" class="btn-primary" style="display:block;text-align:center;padding:12px;margin-bottom:8px">Xem giỏ hàng</a>
+    <a href="checkout.html" class="btn-checkout" style="display:block;text-align:center;padding:12px">Thanh toán ngay</a>
+  </div>
+</div>
+<button class="back-to-top" id="backToTop" onclick="scrollToTop()"><i class="fa fa-arrow-up"></i></button>
+<footer class="footer"><div class="footer-bottom"><p>&copy; 2026 BigStore666.</p></div></footer>
+<div class="toast" id="toast"></div>
+<script src="app.js"></script>
+<script>
+const catNames = { dienthoai:'Điện thoại', laptop:'Laptop', tablet:'Máy tính bảng', 'tai-nghe':'Tai nghe', smartwatch:'Smartwatch', tivi:'Tivi', 'may-anh':'Máy ảnh', 'phu-kien':'Phụ kiện' };
+let currentProducts = [];
+function initCategoryPage() {
+  const cat = new URLSearchParams(window.location.search).get('cat') || 'all';
+  const title = catNames[cat] || 'Tất cả sản phẩm';
+  document.title = `${title} - BigStore666`;
+  document.getElementById('catTitle').textContent = title;
+  currentProducts = cat === 'all' ? [...products] : products.filter(p => p.cat === cat);
+  renderCatProducts(currentProducts);
+}
+function renderCatProducts(list) {
+  document.getElementById('catProducts').innerHTML = list.length ? list.map(renderCard).join('') : '<div class="empty-page"><i class="fa fa-search fa-3x"></i><p>Không tìm thấy sản phẩm phù hợp</p></div>';
+  document.getElementById('resultCount').textContent = `${list.length} sản phẩm`;
+}
+function applyFilter() { renderCatProducts(currentProducts); }
+function sortProducts(val) {
+  const list = [...currentProducts];
+  if (val === 'price-asc') list.sort((a,b) => a.price - b.price);
+  else if (val === 'price-desc') list.sort((a,b) => b.price - a.price);
+  else if (val === 'rating') list.sort((a,b) => b.rating - a.rating);
+  else if (val === 'newest') list.sort((a,b) => (b.isNew?1:0) - (a.isNew?1:0));
+  renderCatProducts(list);
+}
+document.addEventListener('DOMContentLoaded', () => { updateCartUI(); initCategoryPage(); });
+</script>
+</body>
+</html>
